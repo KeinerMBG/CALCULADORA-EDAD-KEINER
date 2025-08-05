@@ -1,0 +1,1218 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Edad</title>
+    <link rel="manifest" href="data:application/json;base64,eyJuYW1lIjoiQ2FsY3VsYWRvcmEgZGUgRWRhZCIsInNob3J0X25hbWUiOiJBZ2VDYWxjIiwic3RhcnRfdXJsIjoiLyIsImRpc3BsYXkiOiJzdGFuZGFsb25lIiwiYmFja2dyb3VuZF9jb2xvciI6IiMwMDAwMDAiLCJ0aGVtZV9jb2xvciI6IiMwMDdBRkYiLCJpY29ucyI6W3sic3JjIjoiZGF0YTppbWFnZS9zdmcreG1sO2Jhc2U2NCxQSE4yWnlCM2FXUjBhRDBpTlRFeUlpQm9aV2xuYUhROUlqVXhNaUlnZG1sbGQwSnZlRDBpTUNBd0lEVXhNaUExTVRJaUlIaHRiRzV6UFNKB2RIUndPaTh2ZDNkM0xuY3pMbTl5WnkweE1qQXdNQzl6ZG1jaVBnbzhaM0JoZEdnZ1pHRjBZVDBpVFRJMU5pQXlOVFlBTWpVMklESXlOakF1TVRjeElESTFOZVF4T1RrM01pSTNPV2M1TVVFMU16WXdJRFExTmpBZ01UZ3lMams1SWpraU4wZGVSblYyYldoSFZuTmhNR055VlN0a2JESmlVRUZ5YWprNGVYSjFaRFZTWlRNNE9EQTNRelZsUWpJelJqWkZVbmszUWcifV19">
+    <meta name="theme-color" content="#007AFF">
+    <link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgdmlld0JveD0iMCAwIDUxMiA1MTIiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGZpbGw9IiMwMDdBRkYiPgo8cGF0aCBkPSJNMjU2IDI1NkEyNTYgMjU2IDAgMCAwIDI1NiAyNTZaIi8+CjwvZz4KPC9zdmc+">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #007AFF;
+            --secondary-color: #5856D6;
+            --success-color: #34C759;
+            --warning-color: #FF9500;
+            --danger-color: #FF3B30;
+            --gray-1: #8E8E93;
+            --gray-2: #AEAEB2;
+            --gray-3: #C7C7CC;
+            --gray-4: #D1D1D6;
+            --gray-5: #E5E5EA;
+            --gray-6: #F2F2F7;
+            
+            --bg-primary: #FFFFFF;
+            --bg-secondary: #F2F2F7;
+            --bg-tertiary: #FFFFFF;
+            --text-primary: #000000;
+            --text-secondary: #8E8E93;
+            --border-color: #E5E5EA;
+            --shadow-color: rgba(0, 0, 0, 0.1);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-primary: #000000;
+                --bg-secondary: #1C1C1E;
+                --bg-tertiary: #2C2C2E;
+                --text-primary: #FFFFFF;
+                --text-secondary: #8E8E93;
+                --border-color: #38383A;
+                --shadow-color: rgba(0, 0, 0, 0.3);
+            }
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            transition: all 0.3s ease;
+            padding-bottom: env(safe-area-inset-bottom);
+        }
+
+        .container {
+            max-width: 414px;
+            margin: 0 auto;
+            min-height: 100vh;
+            background: var(--bg-primary);
+            box-shadow: 0 0 20px var(--shadow-color);
+        }
+
+        .header {
+            background: var(--bg-primary);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-color);
+            padding: 20px 20px 10px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            transition: all 0.3s ease;
+        }
+
+        .header h1 {
+            font-size: 34px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 5px;
+        }
+
+        .header p {
+            color: var(--text-secondary);
+            font-size: 16px;
+        }
+
+        .search-section {
+            padding: 20px;
+            background: var(--bg-primary);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .search-bar {
+            position: relative;
+        }
+
+        .search-bar input {
+            width: 100%;
+            padding: 16px 20px 16px 50px;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+            font-size: 16px;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .search-bar input:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.1);
+        }
+
+        .search-bar input::placeholder {
+            color: var(--text-secondary);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-secondary);
+            font-size: 18px;
+        }
+
+        .clear-search {
+            position: absolute;
+            right: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            cursor: pointer;
+            font-size: 18px;
+            display: none;
+        }
+
+        .add-person-section {
+            padding: 20px;
+            background: var(--bg-primary);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+
+        .form-row.single {
+            grid-template-columns: 1fr;
+        }
+
+        .input-group {
+            background: var(--bg-tertiary);
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .input-group:focus-within {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.1);
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            background: transparent;
+            color: var(--text-primary);
+            font-size: 16px;
+            outline: none;
+        }
+
+        .input-group input::placeholder {
+            color: var(--text-secondary);
+        }
+
+        .input-group input[type="date"] {
+            color-scheme: light dark;
+        }
+
+        .photo-upload {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 120px;
+            border: 2px dashed var(--border-color);
+            border-radius: 12px;
+            background: var(--bg-tertiary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 15px;
+        }
+
+        .photo-upload:hover {
+            border-color: var(--primary-color);
+            background: rgba(0, 122, 255, 0.05);
+        }
+
+        .photo-upload input {
+            position: absolute;
+            opacity: 0;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+        }
+
+        .photo-preview {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--primary-color);
+        }
+
+        .photo-placeholder {
+            text-align: center;
+            color: var(--text-secondary);
+        }
+
+        .photo-placeholder .icon {
+            font-size: 32px;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .tags-section {
+            margin-bottom: 15px;
+        }
+
+        .tags-label {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .color-tags {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .color-tag {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 3px solid transparent;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .color-tag.selected {
+            border-color: var(--text-primary);
+            transform: scale(1.1);
+        }
+
+        .color-tag.red { background: #FF3B30; }
+        .color-tag.orange { background: #FF9500; }
+        .color-tag.yellow { background: #FFCC02; }
+        .color-tag.green { background: #34C759; }
+        .color-tag.blue { background: #007AFF; }
+        .color-tag.purple { background: #5856D6; }
+        .color-tag.pink { background: #FF2D92; }
+        .color-tag.gray { background: #8E8E93; }
+
+        .btn {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 16px 24px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn:hover {
+            background: #0056CC;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 122, 255, 0.3);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+            transition: all 0.1s ease;
+        }
+
+        .btn-danger {
+            background: var(--danger-color);
+        }
+
+        .btn-danger:hover {
+            background: #CC2E24;
+        }
+
+        .people-list {
+            padding: 20px;
+        }
+
+        .person-card {
+            background: var(--bg-tertiary);
+            border-radius: 16px;
+            margin-bottom: 16px;
+            padding: 20px;
+            border: 1px solid var(--border-color);
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            position: relative;
+            overflow: hidden;
+            transform: translateY(20px);
+            opacity: 0;
+            animation: slideIn 0.6s ease forwards;
+        }
+
+        .person-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 30px var(--shadow-color);
+        }
+
+        .person-card.hidden {
+            display: none;
+        }
+
+        @keyframes slideIn {
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .person-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 16px;
+            gap: 16px;
+        }
+
+        .person-photo {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+
+        .person-photo.placeholder {
+            background: var(--gray-5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: var(--text-secondary);
+        }
+
+        .person-info {
+            flex: 1;
+        }
+
+        .person-name {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 4px;
+        }
+
+        .person-tag {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 8px;
+        }
+
+        .person-actions {
+            display: flex;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        .btn-small {
+            padding: 8px 12px;
+            font-size: 14px;
+            border-radius: 8px;
+            min-width: auto;
+            width: auto;
+        }
+
+        .btn-icon {
+            padding: 8px;
+            font-size: 16px;
+            min-width: auto;
+            width: auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .age-display {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 16px;
+            color: white;
+            text-align: center;
+        }
+
+        .main-age {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .age-breakdown {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        .age-item {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 8px;
+            padding: 12px 8px;
+            text-align: center;
+        }
+
+        .age-value {
+            font-size: 18px;
+            font-weight: 600;
+            display: block;
+        }
+
+        .age-label {
+            font-size: 12px;
+            opacity: 0.8;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .detailed-breakdown {
+            background: var(--bg-secondary);
+            border-radius: 12px;
+            padding: 16px;
+            margin-top: 12px;
+        }
+
+        .breakdown-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .breakdown-row:last-child {
+            border-bottom: none;
+        }
+
+        .breakdown-label {
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        .breakdown-value {
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--text-secondary);
+        }
+
+        .empty-state .icon {
+            font-size: 64px;
+            margin-bottom: 16px;
+            opacity: 0.5;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--text-secondary);
+        }
+
+        .no-results .icon {
+            font-size: 48px;
+            margin-bottom: 12px;
+            opacity: 0.5;
+        }
+
+        .ripple {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.6);
+            animation: ripple 0.6s linear;
+            pointer-events: none;
+        }
+
+        @keyframes ripple {
+            to {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+
+        .edit-mode {
+            background: var(--bg-secondary);
+        }
+
+        .edit-inputs {
+            display: grid;
+            gap: 12px;
+            margin-top: 12px;
+        }
+
+        .edit-photo-section {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .edit-photo-upload {
+            position: relative;
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            border: 2px dashed var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .edit-photo-upload:hover {
+            border-color: var(--primary-color);
+        }
+
+        .edit-photo-upload input {
+            position: absolute;
+            opacity: 0;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+        }
+
+        .fade-in {
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .delete-confirmation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(5px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            animation: fadeIn 0.3s ease forwards;
+        }
+
+        .delete-dialog {
+            background: var(--bg-primary);
+            border-radius: 16px;
+            padding: 24px;
+            margin: 20px;
+            max-width: 300px;
+            width: 100%;
+            text-align: center;
+            transform: scale(0.9);
+            animation: scaleIn 0.3s ease forwards;
+        }
+
+        @keyframes scaleIn {
+            to {
+                transform: scale(1);
+            }
+        }
+
+        .delete-dialog h3 {
+            margin-bottom: 8px;
+            color: var(--text-primary);
+        }
+
+        .delete-dialog p {
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+        }
+
+        .delete-actions {
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn-cancel {
+            background: var(--gray-5);
+            color: var(--text-primary);
+        }
+
+        .btn-cancel:hover {
+            background: var(--gray-4);
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                max-width: 100%;
+            }
+            
+            .age-breakdown {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .main-age {
+                font-size: 28px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .person-actions {
+                flex-direction: column;
+            }
+        }
+
+        /* Mejoras para PWA */
+        @media (display-mode: standalone) {
+            .header {
+                padding-top: max(20px, env(safe-area-inset-top));
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>Calculadora de Edad</h1>
+            <p>Calcula tu edad exacta al detalle</p>
+        </header>
+
+        <section class="search-section">
+            <div class="search-bar">
+                <span class="search-icon">🔍</span>
+                <input type="text" id="searchInput" placeholder="Buscar personas...">
+                <button class="clear-search" id="clearSearch" onclick="clearSearch()">✕</button>
+            </div>
+        </section>
+
+        <section class="add-person-section">
+            <div class="photo-upload" onclick="document.getElementById('photoInput').click()">
+                <input type="file" id="photoInput" accept="image/*" onchange="handlePhotoUpload(event)">
+                <div class="photo-placeholder" id="photoPlaceholder">
+                    <span class="icon">📷</span>
+                    <div>Agregar foto</div>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="input-group">
+                    <input type="text" id="personName" placeholder="Nombre de la persona">
+                </div>
+                <div class="input-group">
+                    <input type="date" id="birthDate" placeholder="Fecha de nacimiento">
+                </div>
+            </div>
+
+            <div class="tags-section">
+                <label class="tags-label">Etiqueta de color</label>
+                <div class="color-tags">
+                    <div class="color-tag red" data-color="red" onclick="selectTag(this)"></div>
+                    <div class="color-tag orange" data-color="orange" onclick="selectTag(this)"></div>
+                    <div class="color-tag yellow" data-color="yellow" onclick="selectTag(this)"></div>
+                    <div class="color-tag green" data-color="green" onclick="selectTag(this)"></div>
+                    <div class="color-tag blue selected" data-color="blue" onclick="selectTag(this)"></div>
+                    <div class="color-tag purple" data-color="purple" onclick="selectTag(this)"></div>
+                    <div class="color-tag pink" data-color="pink" onclick="selectTag(this)"></div>
+                    <div class="color-tag gray" data-color="gray" onclick="selectTag(this)"></div>
+                </div>
+            </div>
+
+            <button class="btn" onclick="addPerson()">
+                <span class="btn-text">Agregar Persona</span>
+            </button>
+        </section>
+
+        <section class="people-list" id="peopleList">
+            <div class="empty-state" id="emptyState">
+                <div class="icon">🎂</div>
+                <h3>No hay personas agregadas</h3>
+                <p>Agrega una persona para calcular su edad</p>
+            </div>
+            <div class="no-results" id="noResults" style="display: none;">
+                <div class="icon">🔍</div>
+                <h3>No se encontraron resultados</h3>
+                <p>Intenta con otro término de búsqueda</p>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // Variables globales
+        let people = JSON.parse(localStorage.getItem('ageCalculatorPeople') || '[]');
+        let selectedTag = 'blue';
+        let currentPhoto = null;
+        let searchTerm = '';
+
+        // Render inicial
+        renderPeople();
+
+        // Event listeners
+        document.getElementById('searchInput').addEventListener('input', handleSearch);
+
+        function handleSearch(e) {
+            searchTerm = e.target.value.toLowerCase();
+            const clearBtn = document.getElementById('clearSearch');
+            
+            if (searchTerm) {
+                clearBtn.style.display = 'block';
+            } else {
+                clearBtn.style.display = 'none';
+            }
+            
+            renderPeople();
+        }
+
+        function clearSearch() {
+            document.getElementById('searchInput').value = '';
+            searchTerm = '';
+            document.getElementById('clearSearch').style.display = 'none';
+            renderPeople();
+        }
+
+        function selectTag(element) {
+            document.querySelectorAll('.color-tag').forEach(tag => tag.classList.remove('selected'));
+            element.classList.add('selected');
+            selectedTag = element.dataset.color;
+        }
+
+        function handlePhotoUpload(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    currentPhoto = e.target.result;
+                    const placeholder = document.getElementById('photoPlaceholder');
+                    placeholder.innerHTML = `<img src="${currentPhoto}" class="photo-preview" alt="Preview">`;
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function addPerson() {
+            const name = document.getElementById('personName').value.trim();
+            const birthDate = document.getElementById('birthDate').value;
+
+            if (!name || !birthDate) {
+                showNotification('Por favor completa todos los campos', 'warning');
+                return;
+            }
+
+            const person = {
+                id: Date.now(),
+                name: name,
+                birthDate: birthDate,
+                tag: selectedTag,
+                photo: currentPhoto
+            };
+
+            people.push(person);
+            savePeople();
+            renderPeople();
+
+            // Limpiar formulario
+            document.getElementById('personName').value = '';
+            document.getElementById('birthDate').value = '';
+            document.getElementById('photoPlaceholder').innerHTML = '<span class="icon">📷</span><div>Agregar foto</div>';
+            currentPhoto = null;
+            
+            // Resetear tag a azul
+            document.querySelectorAll('.color-tag').forEach(tag => tag.classList.remove('selected'));
+            document.querySelector('.color-tag.blue').classList.add('selected');
+            selectedTag = 'blue';
+
+            showNotification('Persona agregada correctamente', 'success');
+        }
+
+        function confirmDelete(id, name) {
+            const dialog = document.createElement('div');
+            dialog.className = 'delete-confirmation';
+            dialog.innerHTML = `
+                <div class="delete-dialog">
+                    <h3>¿Eliminar persona?</h3>
+                    <p>¿Estás seguro de que quieres eliminar a <strong>${name}</strong>? Esta acción no se puede deshacer.</p>
+                    <div class="delete-actions">
+                        <button class="btn btn-cancel" onclick="closeDeleteDialog()">Cancelar</button>
+                        <button class="btn btn-danger" onclick="deletePerson(${id}); closeDeleteDialog();">Eliminar</button>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(dialog);
+        }
+
+        function closeDeleteDialog() {
+            const dialog = document.querySelector('.delete-confirmation');
+            if (dialog) {
+                dialog.remove();
+            }
+        }
+
+        function deletePerson(id) {
+            people = people.filter(person => person.id !== id);
+            savePeople();
+            renderPeople();
+            showNotification('Persona eliminada', 'info');
+        }
+
+        function editPerson(id) {
+            const personCard = document.querySelector(`[data-id="${id}"]`);
+            const person = people.find(p => p.id === id);
+            
+            if (personCard.classList.contains('edit-mode')) {
+                // Guardar cambios
+                const newName = personCard.querySelector('.edit-name').value.trim();
+                const newBirthDate = personCard.querySelector('.edit-birth-date').value;
+                const newTag = personCard.querySelector('.color-tag.selected')?.dataset.color || person.tag;
+                const photoInput = personCard.querySelector('.edit-photo-input');
+                
+                if (newName && newBirthDate) {
+                    person.name = newName;
+                    person.birthDate = newBirthDate;
+                    person.tag = newTag;
+                    
+                    if (photoInput.files[0]) {
+                        const reader = new FileReader();
+                        reader.onload = function(e) {
+                            person.photo = e.target.result;
+                            savePeople();
+                            renderPeople();
+                        };
+                        reader.readAsDataURL(photoInput.files[0]);
+                    } else {
+                        savePeople();
+                        renderPeople();
+                    }
+                    
+                    showNotification('Persona actualizada', 'success');
+                }
+            } else {
+                // Entrar en modo edición
+                personCard.classList.add('edit-mode');
+                personCard.innerHTML = `
+                    <div class="edit-photo-section">
+                        <div class="edit-photo-upload" onclick="this.querySelector('input').click()">
+                            <input type="file" class="edit-photo-input" accept="image/*" style="opacity: 0; position: absolute; width: 100%; height: 100%;">
+                            ${person.photo ? `<img src="${person.photo}" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;">` : '<span>📷</span>'}
+                        </div>
+                        <div style="flex: 1;">
+                            <div class="input-group" style="margin-bottom: 8px;">
+                                <input type="text" class="edit-name" value="${person.name}" placeholder="Nombre">
+                            </div>
+                            <div class="input-group">
+                                <input type="date" class="edit-birth-date" value="${person.birthDate}">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tags-section">
+                        <label class="tags-label">Etiqueta de color</label>
+                        <div class="color-tags">
+                            <div class="color-tag red ${person.tag === 'red' ? 'selected' : ''}" data-color="red" onclick="selectEditTag(this)"></div>
+                            <div class="color-tag orange ${person.tag === 'orange' ? 'selected' : ''}" data-color="orange" onclick="selectEditTag(this)"></div>
+                            <div class="color-tag yellow ${person.tag === 'yellow' ? 'selected' : ''}" data-color="yellow" onclick="selectEditTag(this)"></div>
+                            <div class="color-tag green ${person.tag === 'green' ? 'selected' : ''}" data-color="green" onclick="selectEditTag(this)"></div>
+                            <div class="color-tag blue ${person.tag === 'blue' ? 'selected' : ''}" data-color="blue" onclick="selectEditTag(this)"></div>
+                            <div class="color-tag purple ${person.tag === 'purple' ? 'selected' : ''}" data-color="purple" onclick="selectEditTag(this)"></div>
+                            <div class="color-tag pink ${person.tag === 'pink' ? 'selected' : ''}" data-color="pink" onclick="selectEditTag(this)"></div>
+                            <div class="color-tag gray ${person.tag === 'gray' ? 'selected' : ''}" data-color="gray" onclick="selectEditTag(this)"></div>
+                        </div>
+                    </div>
+                    <div class="person-actions" style="margin-top: 16px;">
+                        <button class="btn btn-small" onclick="editPerson(${id})">Guardar</button>
+                        <button class="btn btn-small btn-cancel" onclick="renderPeople()">Cancelar</button>
+                    </div>
+                `;
+            }
+        }
+
+        function selectEditTag(element) {
+            element.parentElement.querySelectorAll('.color-tag').forEach(tag => tag.classList.remove('selected'));
+            element.classList.add('selected');
+        }
+
+        function getTagColor(tag) {
+            const colors = {
+                red: '#FF3B30',
+                orange: '#FF9500', 
+                yellow: '#FFCC02',
+                green: '#34C759',
+                blue: '#007AFF',
+                purple: '#5856D6',
+                pink: '#FF2D92',
+                gray: '#8E8E93'
+            };
+            return colors[tag] || colors.blue;
+        }
+
+        function calculateAge(birthDate) {
+            const birth = new Date(birthDate);
+            const now = new Date();
+            
+            const diffTime = now.getTime() - birth.getTime();
+            
+            // Cálculos detallados
+            const milliseconds = diffTime;
+            const seconds = Math.floor(milliseconds / 1000);
+            const minutes = Math.floor(seconds / 60);
+            const hours = Math.floor(minutes / 60);
+            const days = Math.floor(hours / 24);
+            const weeks = Math.floor(days / 7);
+            const months = Math.floor(days / 30.44); // Promedio de días por mes
+            const years = Math.floor(days / 365.25); // Considerando años bisiestos
+            const millennia = Math.floor(years / 1000);
+
+            // Cálculo más preciso de años, meses y días
+            let preciseYears = now.getFullYear() - birth.getFullYear();
+            let preciseMonths = now.getMonth() - birth.getMonth();
+            let preciseDays = now.getDate() - birth.getDate();
+
+            if (preciseDays < 0) {
+                preciseMonths--;
+                const lastMonth = new Date(now.getFullYear(), now.getMonth(), 0);
+                preciseDays += lastMonth.getDate();
+            }
+
+            if (preciseMonths < 0) {
+                preciseYears--;
+                preciseMonths += 12;
+            }
+
+            return {
+                millennia,
+                years: preciseYears,
+                months: preciseMonths,
+                weeks,
+                days: preciseDays,
+                totalDays: days,
+                hours: hours % 24,
+                totalHours: hours,
+                minutes: minutes % 60,
+                totalMinutes: minutes,
+                seconds: seconds % 60,
+                totalSeconds: seconds,
+                milliseconds: milliseconds % 1000,
+                totalMilliseconds: milliseconds,
+                ageString: `${preciseYears} años, ${preciseMonths} meses, ${preciseDays} días`
+            };
+        }
+
+        function renderPeople() {
+            const peopleList = document.getElementById('peopleList');
+            const emptyState = document.getElementById('emptyState');
+            const noResults = document.getElementById('noResults');
+
+            // Filtrar personas por búsqueda
+            const filteredPeople = people.filter(person => 
+                person.name.toLowerCase().includes(searchTerm)
+            );
+
+            if (people.length === 0) {
+                emptyState.style.display = 'block';
+                noResults.style.display = 'none';
+                return;
+            }
+
+            emptyState.style.display = 'none';
+
+            if (filteredPeople.length === 0 && searchTerm) {
+                noResults.style.display = 'block';
+                peopleList.innerHTML = '';
+                peopleList.appendChild(noResults);
+                return;
+            }
+
+            noResults.style.display = 'none';
+            
+            peopleList.innerHTML = filteredPeople.map(person => {
+                const age = calculateAge(person.birthDate);
+                const tagColor = getTagColor(person.tag);
+                
+                return `
+                    <div class="person-card fade-in" data-id="${person.id}">
+                        <div class="person-header">
+                            ${person.photo ? 
+                                `<img src="${person.photo}" class="person-photo" alt="${person.name}">` :
+                                `<div class="person-photo placeholder">👤</div>`
+                            }
+                            <div class="person-info">
+                                <h3 class="person-name">
+                                    <span class="person-tag" style="background-color: ${tagColor}"></span>
+                                    ${person.name}
+                                </h3>
+                            </div>
+                            <div class="person-actions">
+                                <button class="btn btn-icon" onclick="editPerson(${person.id})" title="Editar">✏️</button>
+                                <button class="btn btn-icon btn-danger" onclick="confirmDelete(${person.id}, '${person.name}')" title="Eliminar">🗑️</button>
+                            </div>
+                        </div>
+                        
+                        <div class="age-display">
+                            <div class="main-age">${age.ageString}</div>
+                            <div class="age-breakdown">
+                                ${age.millennia > 0 ? `<div class="age-item"><span class="age-value">${age.millennia}</span><span class="age-label">Milenios</span></div>` : ''}
+                                <div class="age-item">
+                                    <span class="age-value">${age.years}</span>
+                                    <span class="age-label">Años</span>
+                                </div>
+                                <div class="age-item">
+                                    <span class="age-value">${age.months}</span>
+                                    <span class="age-label">Meses</span>
+                                </div>
+                                <div class="age-item">
+                                    <span class="age-value">${age.weeks}</span>
+                                    <span class="age-label">Semanas</span>
+                                </div>
+                                <div class="age-item">
+                                    <span class="age-value">${age.totalDays}</span>
+                                    <span class="age-label">Días</span>
+                                </div>
+                                <div class="age-item">
+                                    <span class="age-value">${age.totalHours}</span>
+                                    <span class="age-label">Horas</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="detailed-breakdown">
+                            <div class="breakdown-row">
+                                <span class="breakdown-label">Minutos totales</span>
+                                <span class="breakdown-value">${age.totalMinutes.toLocaleString()}</span>
+                            </div>
+                            <div class="breakdown-row">
+                                <span class="breakdown-label">Segundos totales</span>
+                                <span class="breakdown-value">${age.totalSeconds.toLocaleString()}</span>
+                            </div>
+                            <div class="breakdown-row">
+                                <span class="breakdown-label">Milisegundos totales</span>
+                                <span class="breakdown-value">${age.totalMilliseconds.toLocaleString()}</span>
+                            </div>
+                            <div class="breakdown-row">
+                                <span class="breakdown-label">Fecha de nacimiento</span>
+                                <span class="breakdown-value">${new Date(person.birthDate).toLocaleDateString('es-ES', { 
+                                    weekday: 'long', 
+                                    year: 'numeric', 
+                                    month: 'long', 
+                                    day: 'numeric' 
+                                })}</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function savePeople() {
+            localStorage.setItem('ageCalculatorPeople', JSON.stringify(people));
+        }
+
+        function showNotification(message, type = 'info') {
+            // Crear notificación
+            const notification = document.createElement('div');
+            notification.className = `notification notification-${type}`;
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                left: 50%;
+                transform: translateX(-50%);
+                background: var(--primary-color);
+                color: white;
+                padding: 16px 24px;
+                border-radius: 12px;
+                box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+                z-index: 1000;
+                font-weight: 600;
+                opacity: 0;
+                transition: all 0.3s ease;
+            `;
+            
+            if (type === 'success') notification.style.background = 'var(--success-color)';
+            if (type === 'warning') notification.style.background = 'var(--warning-color)';
+            if (type === 'info') notification.style.background = 'var(--primary-color)';
+
+            notification.textContent = message;
+            document.body.appendChild(notification);
+
+            // Mostrar notificación
+            setTimeout(() => {
+                notification.style.opacity = '1';
+                notification.style.transform = 'translateX(-50%) translateY(0)';
+            }, 100);
+
+            // Ocultar notificación
+            setTimeout(() => {
+                notification.style.opacity = '0';
+                notification.style.transform = 'translateX(-50%) translateY(-20px)';
+                setTimeout(() => {
+                    if (document.body.contains(notification)) {
+                        document.body.removeChild(notification);
+                    }
+                }, 300);
+            }, 3000);
+        }
+
+        // Efectos de ripple para botones
+        document.addEventListener('click', function(e) {
+            if (e.target.classList.contains('btn')) {
+                const button = e.target;
+                const rect = button.getBoundingClientRect();
+                const size = Math.max(rect.width, rect.height);
+                const x = e.clientX - rect.left - size / 2;
+                const y = e.clientY - rect.top - size / 2;
+                
+                const ripple = document.createElement('span');
+                ripple.className = 'ripple';
+                ripple.style.cssText = `
+                    width: ${size}px;
+                    height: ${size}px;
+                    left: ${x}px;
+                    top: ${y}px;
+                `;
+                
+                button.appendChild(ripple);
+                
+                setTimeout(() => {
+                    if (button.contains(ripple)) {
+                        ripple.remove();
+                    }
+                }, 600);
+            }
+        });
+
+        // Cerrar modal con Escape
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeDeleteDialog();
+            }
+        });
+
+        // Actualizar edades en tiempo real
+        setInterval(() => {
+            if (people.length > 0 && !document.querySelector('.edit-mode')) {
+                renderPeople();
+            }
+        }, 1000);
+
+        // PWA Service Worker
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('data:text/javascript;base64,c2VsZi5hZGRFdmVudExpc3RlbmVyKCdpbnN0YWxsJywgZXZlbnQgPT4gewogIGV2ZW50LndhaXRVbnRpbChzZWxmLnNraXBXYWl0aW5nKCkpOwp9KTsKCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcignYWN0aXZhdGUnLCBldmVudCA9PiB7CiAgZXZlbnQud2FpdFVudGlsKHNlbGYuY2xpZW50cy5jbGFpbSgpKTsKfSk7');
+        }
+
+        // Permitir agregar persona con Enter
+        document.getElementById('personName').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                document.getElementById('birthDate').focus();
+            }
+        });
+
+        document.getElementById('birthDate').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                addPerson();
+            }
+        });
+    </script>
+</body>
+</html>
